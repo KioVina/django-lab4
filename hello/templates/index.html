@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Главная страница{% endblock title %}
+
+{% block header %}Добро пожаловать на сайт!{% endblock header %}
+
+{% block content %}
+    <p>Текущее время: {% now "d.m.Y H:i" %}</p>
+
+    <h2>Передача данных в шаблоны</h2>
+    <p>Имя: {{ user.name }} Возраст: {{ user.age }}</p>
+    <p>Адрес: ул. {{ address.0 }}, д. {{ address.1 }}, кв. {{ address.2 }}</p>
+    <p>Языки программирования:
+        {% for lang in langs %}
+            {{ lang }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+    </p>
+
+    <h2>Фильтры</h2>
+    <p>Имя с заглавной буквы: {{ user.name|capfirst }}</p>
+    <p>Сообщение: {{ message|add:" - это круто!" }}</p>
+    <p>Длина списка языков: {{ langs|length }}</p>
+    <p>Число: {{ number|floatformat:2 }}</p>
+
+    <h2>Условные операторы</h2>
+    {% if user.age > 18 %}
+        <p style="color: green;">Пользователь совершеннолетний</p>
+    {% else %}
+        <p style="color: red;">Пользователь несовершеннолетний</p>
+    {% endif %}
+{% endblock content %}

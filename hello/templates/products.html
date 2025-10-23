@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Товары{% endblock title %}
+
+{% block header %}Наши товары{% endblock header %}
+
+{% block content %}
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Цена</th>
+                <th>В наличии</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.price|floatformat:2 }} руб.</td>
+                <td>
+                    {% if product.in_stock %}
+                        В наличии
+                    {% else %}
+                        Нет в наличии
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">Товары отсутствуют</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock content %}
